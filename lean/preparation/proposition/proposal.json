@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A positive integer $u$ is $t$-dense if consecutive elements of its sorted divisor set $\\mathcal D(u)$ have ratio at most $t$. Let $t\\ge1$ be real. (i) For every positive integer $u$: $u$ is $t$-dense if and only if for every real $x$ with $1\\le x<u$ there is a divisor $d\\mid u$ with $x<d\\le tx$. (ii) If $u$ is $t$-dense and $p\\ge2$ is an integer with $p\\le tu$ (equality allowed, $p$ not necessarily prime), then $up$ is $t$-dense.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Source (Section 2): a positive integer `u` is `t`-dense if consecutive\n-- elements of `D(u)` have ratio at most `t`. Consecutive divisors `c < e` of `u`\n-- are divisors with no divisor of `u` strictly between them.\ndef IsTDense (t : ℝ) (u : ℕ) : Prop :=\n  ∀ c ∈ u.divisors, ∀ e ∈ u.divisors, c < e →\n    (∀ x ∈ u.divisors, ¬ (c < x ∧ x < e)) → (e : ℝ) ≤ t * (c : ℝ)\n\n-- Lemma (lem:enlarge)\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℝ, 1 ≤ t →\n    (∀ u : ℕ, 1 ≤ u →\n      (IsTDense t u ↔\n        ∀ x : ℝ, 1 ≤ x → x < (u : ℝ) →\n          ∃ d ∈ u.divisors, x < (d : ℝ) ∧ (d : ℝ) ≤ t * x)) ∧\n    (∀ u p : ℕ, 1 ≤ u → IsTDense t u → 2 ≤ p → (p : ℝ) ≤ t * (u : ℝ) →\n      IsTDense t (u * p))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-e51d26cf375422c7e9e37fb37f5b15d65ae8120d",
+  "reading": {
+    "en": {
+      "contribution": "The equivalence translates the ratio condition on consecutive divisors into the existence of a divisor in every interval that runs from a real number, excluded, to that number multiplied by the density parameter, included, for every such real number at least 1 and less than the integer in question. The enlargement statement is then verified for the product of the dense integer with the integer factor through this interval criterion, using the hypothesis that the factor is at most the density parameter times the dense integer.",
+      "credit": "Proved (self-contained) by Haobo Ma and Wenlin Zhang; the source says the dense/rough characterization is classical (Tenenbaum, Lemma 2.2; Weingartner).",
+      "motivation": "Part (ii) is the tool showing that every prime factor of the quotient of a given integer by its largest t-dense divisor must exceed that divisor multiplied by the density parameter (the bound on the ratio of consecutive divisors), since otherwise the product of that divisor with such a prime would be a larger t-dense divisor of the integer.",
+      "statement": "A positive integer $u$ is $t$-dense if consecutive elements of its sorted divisor set $\\mathcal D(u)$ have ratio at most $t$. Let $t\\ge1$ be real. (i) For every positive integer $u$: $u$ is $t$-dense if and only if for every real $x$ with $1\\le x<u$ there is a divisor $d\\mid u$ with $x<d\\le tx$. (ii) If $u$ is $t$-dense and $p\\ge2$ is an integer with $p\\le tu$ (equality allowed, $p$ not necessarily prime), then $up$ is $t$-dense.",
+      "title": "Interval characterization of t-dense numbers and enlargement by a small factor"
+    },
+    "zh": {
+      "contribution": "等价性把相邻因子比值的条件转化为:对每个不小于 1 且小于所论整数的实数,从该实数(不含)到它与稠密参数之积(含)的区间内都存在一个因子。扩张结论则通过该区间判据,对稠密整数与所乘整数因数之积加以验证,其中用到该因数至多为稠密参数与稠密整数之积这一假设。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 自含地证明;原文指出稠密/粗糙刻画是经典结果(Tenenbaum 引理 2.2;Weingartner)。",
+      "motivation": "(ii) 用来证明:所给整数除以其最大 t-稠密因子所得之商的每个素因子都必须大于该因子与稠密参数(相邻因子之比的上界)之积,否则该因子与这样的素数之积将是该整数的更大的 t-稠密因子。",
+      "statement": "若有序因子集 $\\mathcal D(u)$ 中相邻元素之比至多为 $t$,则称正整数 $u$ 为 $t$-稠密。设实数 $t\\ge1$。(i) 对任意正整数 $u$:$u$ 是 $t$-稠密的当且仅当对每个实数 $x$($1\\le x<u$)存在因子 $d\\mid u$ 使 $x<d\\le tx$。(ii) 若 $u$ 是 $t$-稠密的,且 $p\\ge2$ 为整数、$p\\le tu$(允许取等,$p$ 不必为素数),则 $up$ 也是 $t$-稠密的。",
+      "title": "t-稠密数的区间刻画及乘以小因子后的扩张"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062652-62BE-IntervalCharacterizationOfTDenseNumbersAndEnlargementByASmallFa",
+  "review_scope": {
+    "boundary_cases": "$u=1$ included (both sides vacuous). $p\\le tu$ with equality allowed; $p$ need not be prime.",
+    "correspondence": {
+      "conclusion": "The equivalence (i) and the $t$-density of $up$ in (ii).",
+      "correspondence": "The equivalence is stated for every real t >= 1 and every positive integer u, with x ranging over reals in [1,u) and d over divisors of u with x < d <= t x, exactly as in Lemma 1. The enlargement part takes p in ℕ with p >= 2 and (p:ℝ) <= t*u, u t-dense, and concludes IsTDense t (u*p), matching the source (p need not be prime, equality allowed). The u=1 boundary is included and both parts are nonvacuous.",
+      "definitions": "A positive integer $u$ is $t$-dense if consecutive elements of $\\mathcal D(u)$ (its sorted divisors) have ratio at most $t$.",
+      "hypotheses": "$t\\ge1$; in (ii) $u$ is $t$-dense, $p\\ge2$ integer, $p\\le tu$.",
+      "reviewer": "site-review-j1IaaxGdLQxQvuenvlxp_74WV8ob--nPMENCjh3vrLY",
+      "scope": "Original curated target direct-315d14f4b8c09f0e76b5566f / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "A positive integer $u$ is $t$-dense if consecutive elements of its sorted divisor set $\\mathcal D(u)$ have ratio at most $t$. Let $t\\ge1$ be real. (i) For every positive integer $u$: $u$ is $t$-dense if and only if for every real $x$ with $1\\le x<u$ there is a divisor $d\\mid u$ with $x<d\\le tx$. (ii) If $u$ is $t$-dense and $p\\ge2$ is an integer with $p\\le tu$ (equality allowed, $p$ not necessarily prime), then $up$ is $t$-dense."
+    },
+    "dependencies": "None beyond the definition.",
+    "domains": "$t$ real; $u$ positive integer; $x$ real; $d$ a divisor of $u$; $p$ integer $\\ge2$.",
+    "nonvacuity": "E.g. $t=2$, $u=2$ is $2$-dense and $p=3\\le4$, giving $6$ ($1,2,3,6$) which is $2$-dense.",
+    "preparer": "site-publication-e51d26cf375422c7e9e37fb37f5b15d65ae8120d",
+    "reviewer": "site-review-j1IaaxGdLQxQvuenvlxp_74WV8ob--nPMENCjh3vrLY",
+    "source_sha256": "7caa5b469c7aa1e22049b6eb269a3f43c5c613cc1a1a6c56dac6de5ce8b40eb5",
+    "target_digest": "800d0fef2f0f2ccd6159fa58c97a33270a9484e5f6e6ac23b7c42defbbc730ac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 94–97, 89–90",
+    "path": "README.md",
+    "prior_credit": "Proved (self-contained) by Haobo Ma and Wenlin Zhang; the source says the dense/rough characterization is classical (Tenenbaum, Lemma 2.2; Weingartner).",
+    "revision": "e51d26cf375422c7e9e37fb37f5b15d65ae8120d",
+    "sha256": "7caa5b469c7aa1e22049b6eb269a3f43c5c613cc1a1a6c56dac6de5ce8b40eb5"
+  },
+  "source_digest": "7caa5b469c7aa1e22049b6eb269a3f43c5c613cc1a1a6c56dac6de5ce8b40eb5",
+  "sources": {
+    "README.md": {
+      "sha256": "7caa5b469c7aa1e22049b6eb269a3f43c5c613cc1a1a6c56dac6de5ce8b40eb5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Source (Section 2): a positive integer `u` is `t`-dense if consecutive\n-- elements of `D(u)` have ratio at most `t`. Consecutive divisors `c < e` of `u`\n-- are divisors with no divisor of `u` strictly between them.\ndef IsTDense (t : ℝ) (u : ℕ) : Prop :=\n  ∀ c ∈ u.divisors, ∀ e ∈ u.divisors, c < e →\n    (∀ x ∈ u.divisors, ¬ (c < x ∧ x < e)) → (e : ℝ) ≤ t * (c : ℝ)\n\n-- Lemma (lem:enlarge)\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℝ, 1 ≤ t →\n    (∀ u : ℕ, 1 ≤ u →\n      (IsTDense t u ↔\n        ∀ x : ℝ, 1 ≤ x → x < (u : ℝ) →\n          ∃ d ∈ u.divisors, x < (d : ℝ) ∧ (d : ℝ) ≤ t * x)) ∧\n    (∀ u p : ℕ, 1 ≤ u → IsTDense t u → 2 ≤ p → (p : ℝ) ≤ t * (u : ℝ) →\n      IsTDense t (u * p))\n",
+    "state": "preparing",
+    "target_digest": "800d0fef2f0f2ccd6159fa58c97a33270a9484e5f6e6ac23b7c42defbbc730ac"
+  },
+  "target_id": "proposition"
+}

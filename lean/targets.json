@@ -24,6 +24,30 @@
           "value": "(ii) 用来证明:所给整数除以其最大 t-稠密因子所得之商的每个素因子都必须大于该因子与稠密参数(相邻因子之比的上界)之积,否则该因子与这样的素数之积将是该整数的更大的 t-稠密因子。\n\n等价性把相邻因子比值的条件转化为:对每个不小于 1 且小于所论整数的实数,从该实数(不含)到它与稠密参数之积(含)的区间内都存在一个因子。扩张结论则通过该区间判据,对稠密整数与所乘整数因数之积加以验证,其中用到该因数至多为稠密参数与稠密整数之积这一假设。"
         }
       },
+      "review": {
+        "boundary_cases": "$u=1$ included (both sides vacuous). $p\\le tu$ with equality allowed; $p$ need not be prime.",
+        "correspondence": {
+          "conclusion": "The equivalence (i) and the $t$-density of $up$ in (ii).",
+          "correspondence": "The equivalence is stated for every real t >= 1 and every positive integer u, with x ranging over reals in [1,u) and d over divisors of u with x < d <= t x, exactly as in Lemma 1. The enlargement part takes p in ℕ with p >= 2 and (p:ℝ) <= t*u, u t-dense, and concludes IsTDense t (u*p), matching the source (p need not be prime, equality allowed). The u=1 boundary is included and both parts are nonvacuous.",
+          "definitions": "A positive integer $u$ is $t$-dense if consecutive elements of $\\mathcal D(u)$ (its sorted divisors) have ratio at most $t$.",
+          "hypotheses": "$t\\ge1$; in (ii) $u$ is $t$-dense, $p\\ge2$ integer, $p\\le tu$.",
+          "reviewer": "site-review-j1IaaxGdLQxQvuenvlxp_74WV8ob--nPMENCjh3vrLY",
+          "scope": "Original curated target direct-315d14f4b8c09f0e76b5566f / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "A positive integer $u$ is $t$-dense if consecutive elements of its sorted divisor set $\\mathcal D(u)$ have ratio at most $t$. Let $t\\ge1$ be real. (i) For every positive integer $u$: $u$ is $t$-dense if and only if for every real $x$ with $1\\le x<u$ there is a divisor $d\\mid u$ with $x<d\\le tx$. (ii) If $u$ is $t$-dense and $p\\ge2$ is an integer with $p\\le tu$ (equality allowed, $p$ not necessarily prime), then $up$ is $t$-dense."
+        },
+        "dependencies": "None beyond the definition.",
+        "domains": "$t$ real; $u$ positive integer; $x$ real; $d$ a divisor of $u$; $p$ integer $\\ge2$.",
+        "evidence": {
+          "audit_sha256": "b9a61d513d4d4f296afa331fe890eae1cdb9fff1afd47de31e7b6530ba53a28b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1293f121d6d2475fc24817a85cdfd871b74045bf1fb349e50ba2641d042c5ef3"
+        },
+        "nonvacuity": "E.g. $t=2$, $u=2$ is $2$-dense and $p=3\\le4$, giving $6$ ($1,2,3,6$) which is $2$-dense.",
+        "preparer": "site-publication-e51d26cf375422c7e9e37fb37f5b15d65ae8120d",
+        "reviewer": "site-review-j1IaaxGdLQxQvuenvlxp_74WV8ob--nPMENCjh3vrLY",
+        "source_sha256": "7caa5b469c7aa1e22049b6eb269a3f43c5c613cc1a1a6c56dac6de5ce8b40eb5",
+        "target_digest": "800d0fef2f0f2ccd6159fa58c97a33270a9484e5f6e6ac23b7c42defbbc730ac"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "e51d26cf375422c7e9e37fb37f5b15d65ae8120d",
         "sha256": "7caa5b469c7aa1e22049b6eb269a3f43c5c613cc1a1a6c56dac6de5ce8b40eb5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "800d0fef2f0f2ccd6159fa58c97a33270a9484e5f6e6ac23b7c42defbbc730ac"
     }
   }
