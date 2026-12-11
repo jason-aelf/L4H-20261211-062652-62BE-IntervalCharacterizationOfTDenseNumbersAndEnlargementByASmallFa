@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062652-62BE-IntervalCharacterizationOfTDenseNumbersAndEnlargementByASmallFa",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "A positive integer $u$ is $t$-dense if consecutive elements of its sorted divisor set $\\mathcal D(u)$ have ratio at most $t$. Let $t\\ge1$ be real. (i) For every positive integer $u$: $u$ is $t$-dense if and only if for every real $x$ with $1\\le x<u$ there is a divisor $d\\mid u$ with $x<d\\le tx$. (ii) If $u$ is $t$-dense and $p\\ge2$ is an integer with $p\\le tu$ (equality allowed, $p$ not necessarily prime), then $up$ is $t$-dense.",
+          "title": "Interval characterization of t-dense numbers and enlargement by a small factor",
+          "value": "Part (ii) is the tool showing that every prime factor of the quotient of a given integer by its largest t-dense divisor must exceed that divisor multiplied by the density parameter (the bound on the ratio of consecutive divisors), since otherwise the product of that divisor with such a prime would be a larger t-dense divisor of the integer.\n\nThe equivalence translates the ratio condition on consecutive divisors into the existence of a divisor in every interval that runs from a real number, excluded, to that number multiplied by the density parameter, included, for every such real number at least 1 and less than the integer in question. The enlargement statement is then verified for the product of the dense integer with the integer factor through this interval criterion, using the hypothesis that the factor is at most the density parameter times the dense integer."
+        },
+        "zh": {
+          "statement": "若有序因子集 $\\mathcal D(u)$ 中相邻元素之比至多为 $t$,则称正整数 $u$ 为 $t$-稠密。设实数 $t\\ge1$。(i) 对任意正整数 $u$:$u$ 是 $t$-稠密的当且仅当对每个实数 $x$($1\\le x<u$)存在因子 $d\\mid u$ 使 $x<d\\le tx$。(ii) 若 $u$ 是 $t$-稠密的,且 $p\\ge2$ 为整数、$p\\le tu$(允许取等,$p$ 不必为素数),则 $up$ 也是 $t$-稠密的。",
+          "title": "t-稠密数的区间刻画及乘以小因子后的扩张",
+          "value": "(ii) 用来证明:所给整数除以其最大 t-稠密因子所得之商的每个素因子都必须大于该因子与稠密参数(相邻因子之比的上界)之积,否则该因子与这样的素数之积将是该整数的更大的 t-稠密因子。\n\n等价性把相邻因子比值的条件转化为:对每个不小于 1 且小于所论整数的实数,从该实数(不含)到它与稠密参数之积(含)的区间内都存在一个因子。扩张结论则通过该区间判据,对稠密整数与所乘整数因数之积加以验证,其中用到该因数至多为稠密参数与稠密整数之积这一假设。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 94–97, 89–90",
+        "path": "README.md",
+        "prior_credit": "Proved (self-contained) by Haobo Ma and Wenlin Zhang; the source says the dense/rough characterization is classical (Tenenbaum, Lemma 2.2; Weingartner).",
+        "revision": "e51d26cf375422c7e9e37fb37f5b15d65ae8120d",
+        "sha256": "7caa5b469c7aa1e22049b6eb269a3f43c5c613cc1a1a6c56dac6de5ce8b40eb5"
+      },
+      "state": "preparing",
+      "target_digest": "800d0fef2f0f2ccd6159fa58c97a33270a9484e5f6e6ac23b7c42defbbc730ac"
+    }
+  }
 }
